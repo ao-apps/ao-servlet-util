@@ -37,9 +37,9 @@ along with ao-servlet-util.  If not, see <https://www.gnu.org/licenses/>.
     shortTitle="Changelog"
     tocLevels="1"
     datePublished="2019-08-21T05:09:52-05:00"
-    dateModified="2026-10-09T06:03:07Z"
+    dateModified="2026-12-05T23:44:31Z"
   >
-    <c:set var="latestRelease" value="6.0.1" />
+    <c:set var="latestRelease" value="6.0.2" />
     <c:if test="${
       fn:endsWith('@{project.version}', '-SNAPSHOT')
       and !fn:endsWith('@{project.version}', '-POST-SNAPSHOT')
@@ -51,13 +51,22 @@ along with ao-servlet-util.  If not, see <https://www.gnu.org/licenses/>.
         groupId="@{project.groupId}"
         artifactId="@{documented.artifactId}"
         scmUrl="@{project.scm.url}"
-      >
-        <ul>
-          <li>Fixed bug in <code>AttributeEE.scope(…)</code> that would return <code>application()</code> instead of <code>page()</code>.</li>
-          <li>Improved docs for <code>ScopeEE.getScopeId(…)</code> to link to the actual constants matched.</li>
-        </ul>
-      </changelog:release>
+      />
     </c:if>
+
+    <changelog:release
+      projectName="@{documented.name}"
+      version="6.0.2"
+      datePublished="2026-12-05T23:44:31Z"
+      groupId="@{project.groupId}"
+      artifactId="@{documented.artifactId}"
+      scmUrl="@{project.scm.url}"
+    >
+      <ul>
+        <li>Fixed bug in <code>AttributeEE.scope(…)</code> that would return <code>application()</code> instead of <code>page()</code>.</li>
+        <li>Improved docs for <code>ScopeEE.getScopeId(…)</code> to link to the actual constants matched.</li>
+      </ul>
+    </changelog:release>
 
     <changelog:release
       projectName="@{documented.name}"
