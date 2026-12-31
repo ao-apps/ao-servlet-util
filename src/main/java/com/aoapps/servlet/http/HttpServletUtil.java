@@ -694,6 +694,7 @@ public final class HttpServletUtil {
   /**
    * Sends a redirect to the provided location.
    * Encodes the location to US-ASCII format.
+   * Discards any buffered content and commits an empty response without invoking error handlers.
    * Response must not be {@linkplain HttpServletResponse#isCommitted() committed}.
    *
    * @see  HttpServletUtil#buildRedirectURL(jakarta.servlet.http.HttpServletRequest, jakarta.servlet.http.HttpServletResponse, java.lang.String, java.lang.String, com.aoapps.net.URIParameters, com.aoapps.servlet.http.HttpServletUtil.UrlModifier, boolean, boolean)
@@ -710,8 +711,11 @@ public final class HttpServletUtil {
       throw new IllegalStateException("Unable to redirect: Response already committed");
     }
 
+    response.resetBuffer();
     response.setHeader("Location", URIEncoder.encodeURI(location));
-    response.sendError(status);
+    response.setStatus(status);
+    response.setContentLength(0);
+    response.flushBuffer();
   }
 
   /**
